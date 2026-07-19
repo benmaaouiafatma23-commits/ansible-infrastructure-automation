@@ -2,11 +2,6 @@
 
 > Déploiement automatisé d'un serveur web Nginx avec Ansible (playbooks et rôles) sur une infrastructure conteneurisée Docker — Projet DevOps sur Kali Linux
 
-![Ansible](https://img.shields.io/badge/Ansible-2.20.3-red?logo=ansible)
-![Docker](https://img.shields.io/badge/Docker-28.5.2-blue?logo=docker)
-![Nginx](https://img.shields.io/badge/Nginx-1.18.0-green?logo=nginx)
-![Kali Linux](https://img.shields.io/badge/Kali_Linux-2026-purple?logo=kalilinux)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
 ---
 
