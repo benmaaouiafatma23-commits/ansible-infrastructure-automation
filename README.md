@@ -1,4 +1,4 @@
-# 🚀 Ansible Infrastructure Automation
+#  Ansible Infrastructure Automation
 
 > Déploiement automatisé d'un serveur web Nginx avec Ansible (playbooks et rôles) sur une infrastructure conteneurisée Docker — Projet DevOps sur Kali Linux
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 📋 Table des matières
+## Table des matières
 
 - [Présentation du projet](#-présentation-du-projet)
 - [Architecture](#-architecture)
@@ -27,7 +27,7 @@
 
 ---
 
-## 📖 Présentation du projet
+##  Présentation du projet
 
 Ce projet illustre les fondamentaux de l'**automatisation d'infrastructure** (Infrastructure as Code) en utilisant **Ansible**, l'un des outils DevOps les plus répandus en entreprise.
 
@@ -52,7 +52,7 @@ Ce projet illustre les fondamentaux de l'**automatisation d'infrastructure** (In
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 Machine hôte Windows
@@ -80,7 +80,7 @@ Machine hôte Windows
 
 ---
 
-## ✅ Prérequis
+## Prérequis
 
 - Machine virtuelle **Kali Linux** (VirtualBox)
 - Connexion Internet active depuis la VM
@@ -91,7 +91,7 @@ Machine hôte Windows
 
 ---
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 ansible-projet/
@@ -402,7 +402,7 @@ node1 : ok=5   changed=1   failed=0
 
 ---
 
-## 🐛 Problèmes rencontrés et solutions
+## Problèmes rencontrés et solutions
 
 ### Problème 1 — `Unable to locate package ansible`
 
@@ -512,19 +512,19 @@ sudo docker exec -it node1 service nginx start
 
 ---
 
-## ✅ Résultats obtenus
+## Résultats obtenus
 
 | Test | Commande | Résultat |
 |---|---|---|
-| Ansible installé | `ansible --version` | `ansible [core 2.20.3]` ✅ |
-| Ping tous les nœuds | `ansible all -m ping` | `localhost \| SUCCESS`, `node1 \| SUCCESS` ✅ |
-| Playbook Nginx | `ansible-playbook playbooks/site.yml` | `ok=5 failed=0` ✅ |
-| Service HTTP | `ansible webservers -m uri -a "url=http://localhost:80"` | `status: 200` ✅ |
-| Page personnalisée | `return_content=yes` | `Bienvenue sur node1` ✅ |
+| Ansible installé | `ansible --version` | `ansible [core 2.20.3]`  |
+| Ping tous les nœuds | `ansible all -m ping` | `localhost \| SUCCESS`, `node1 \| SUCCESS`  |
+| Playbook Nginx | `ansible-playbook playbooks/site.yml` | `ok=5 failed=0`  |
+| Service HTTP | `ansible webservers -m uri -a "url=http://localhost:80"` | `status: 200`  |
+| Page personnalisée | `return_content=yes` | `Bienvenue sur node1`  |
 
 ---
 
-## 🔍 Commandes de vérification
+## Commandes de vérification
 
 ```bash
 # Vérifier qu'Ansible est installé
@@ -546,33 +546,10 @@ ansible webservers -m uri -a "url=http://localhost:80 return_content=yes"
 ansible node1 -m setup | grep ansible_distribution
 ```
 
----
-
-## 🔄 Redémarrage après une session
-
-Si tu redémarres ta VM ou si Docker redémarre, relance ces commandes :
-
-```bash
-sudo docker start node1
-sudo docker exec -it node1 service ssh start
-sudo docker exec -it node1 service nginx start
-ansible all -m ping
-```
 
 ---
 
-## 🚀 Pistes d'amélioration
-
-- **Ansible Vault** — Chiffrer les mots de passe stockés en clair dans les playbooks
-- **Clés SSH** — Remplacer l'authentification par mot de passe par des clés SSH
-- **Molecule** — Ajouter des tests automatisés pour valider les rôles
-- **Templates Jinja2** — Rendre la configuration Nginx dynamique via des templates
-- **CI/CD** — Intégrer les playbooks dans une pipeline GitHub Actions
-- **Multi-nœuds** — Ajouter un nœud de base de données (MySQL/PostgreSQL)
-
----
-
-## 🛠️ Technologies utilisées
+## Technologies utilisées
 
 | Outil | Version | Rôle |
 |---|---|---|
@@ -585,7 +562,7 @@ ansible all -m ping
 
 ---
 
-## 📄 Licence
+## Licence
 
 Ce projet est réalisé dans un cadre éducatif — libre d'utilisation et de modification.
 
