@@ -557,10 +557,5 @@ ansible node1 -m setup | grep ansible_distribution
 
 ---
 
-## Licence
-
-Ce projet est réalisé dans un cadre éducatif — libre d'utilisation et de modification.
-
----
 
 *Projet réalisé dans le cadre d'un apprentissage DevOps — Automatisation d'infrastructure avec Ansible*
