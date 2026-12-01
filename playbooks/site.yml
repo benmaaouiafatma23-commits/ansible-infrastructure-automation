@@ -1,0 +1,8 @@
+- name: Déployer Nginx via le rôle sur node1
+  hosts: webservers
+  become: true
+  vars:
+    ansible_become_password: <MOT_DE_PASSE_LAB>
+
+  roles:
+    - nginx

@@ -1,0 +1,30 @@
+---
+- name: Installer et configurer Nginx sur node1
+  hosts: dockernodes
+  become: true
+  become_method: sudo
+  vars:
+    ansible_become_password: <MOT_DE_PASSE_LAB>
+
+  tasks:
+    - name: Mettre à jour le cache apt
+      apt:
+        update_cache: yes
+
+    - name: Installer Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Démarrer Nginx
+      service:
+        name: nginx
+        state: started
+
+    - name: Vérifier que Nginx tourne
+      command: nginx -v
+      register: nginx_version
+
+    - name: Afficher la version de Nginx
+      debug:
+        var: nginx_version.stderr

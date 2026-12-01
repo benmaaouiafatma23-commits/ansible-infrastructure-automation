@@ -1,0 +1,26 @@
+---
+- name: Mettre à jour le cache apt
+  apt:
+    update_cache: yes
+  become: true
+
+- name: Installer Nginx
+  apt:
+    name: nginx
+    state: present
+  become: true
+  notify: Redémarrer Nginx
+
+- name: Démarrer et activer Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+  become: true
+
+- name: Déployer la page d'accueil personnalisée
+  copy:
+    src: index.html
+    dest: /var/www/html/index.html
+    mode: '0644'
+  become: true

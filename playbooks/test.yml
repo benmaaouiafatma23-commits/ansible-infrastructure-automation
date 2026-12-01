@@ -1,0 +1,15 @@
+---
+- name: Test Ansible de base
+  hosts: local
+  tasks:
+    - name: Afficher un message
+      debug:
+        msg: "Ansible fonctionne correctement sur {{ ansible_hostname }}"
+
+    - name: Vérifier l'espace disque
+      command: df -h
+      register: disk_space
+
+    - name: Afficher le résultat
+      debug:
+        var: disk_space.stdout_lines
